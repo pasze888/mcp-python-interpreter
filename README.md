@@ -95,24 +95,14 @@ The `--dir` parameter sets the working directory (default: the directory where t
 
 ## Available Tools
 
-The Python Interpreter provides the following tools:
-
-### Environment and Package Management
-- **list_python_environments**: List all available Python environments (system and conda)
-- **list_installed_packages**: List packages installed in a specific environment
-- **install_package**: Install a Python package in a specific environment
+This build exposes only Python code execution and REPL session management tools:
 
 ### Code Execution
-- **run_python_code**: Execute Python code inline or in a subprocess. Optional `save_as` saves a `.py` file before execution; existing files require `overwrite=true`. A rejected save does not execute the code.
-- **run_python_file**: Execute a Python file in a specific environment
+- **run_python_code**: Execute Python code inline (persistent per session_id) or in a subprocess. Optional save_as saves a .py file before execution; existing files require overwrite=true. A rejected save does not execute the code.
 
-### File Operations
-- **read_file**: Read contents of any file type, with size and safety limits
-  - Supports text files with syntax highlighting
-  - Displays hex representation for binary files
-- **write_file**: Create or overwrite files with text or binary content
-- **write_python_file**: Create or overwrite a Python file specifically
-- **list_directory**: List Python files in a directory
+### Session Management
+- **list_sessions**: List all active REPL sessions.
+- **clear_session**: Clear a REPL session's state and history.
 
 ## Available Resources
 
@@ -129,16 +119,12 @@ The Python Interpreter provides the following tools:
 
 ## Example Usage
 
-Here are some examples of what you can ask Claude to do with this MCP server:
+Here are some examples of what you can ask an MCP client to do with this server:
 
-- "Show me all available Python environments on my system"
-- "Run this Python code in my conda-base environment: print('Hello, world!')"
-- "Create a new Python file called 'hello.py' with a function that says hello"
-- "Read the contents of my 'data.json' file"
-- "Write a new configuration file with these settings..."
-- "List all packages installed in my system Python environment"
-- "Install the requests package in my system Python environment"
-- "Run data_analysis.py with these arguments: --input=data.csv --output=results.csv"
+- "Run print('Hello, world!') in Python"
+- "Compute the Fibonacci sequence and store the list in a variable for the next call"
+- "Show me my active Python REPL sessions"
+- "Reset the default Python session"
 
 ## File Handling Capabilities
 

@@ -50,6 +50,11 @@ def test_save_rejects_escape_before_execution(workspace, name, overwrite):
     assert server._sessions == {}
 
 
+def test_only_execution_and_session_tools_exposed():
+    tools = asyncio.run(server.mcp.list_tools())
+    assert {t.name for t in tools} == {"run_python_code", "clear_session", "list_sessions"}
+
+
 def test_save_normalizes_suffix_and_runs(workspace):
     code = "print(6 * 7)"
     assert "42" in run(code, save_as="scripts/example.txt")
